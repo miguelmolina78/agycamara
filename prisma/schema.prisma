@@ -1,0 +1,138 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Deputy {
+  id            Int      @id
+  name          String
+  party         String
+  uf            String
+  photoUrl      String?  @map("photo_url")
+  legislatureId Int      @default(57) @map("legislature_id")
+  email         String?
+  status        String   @default("Exercício")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+
+  expenses    Expense[]
+  attendances EventAttendance[]
+  votes       DeputyVote[]
+  userRatings UserRating[]
+
+  @@index([uf])
+  @@index([party])
+  @@index([legislatureId])
+  @@map("deputies")
+}
+
+model Expense {
+  id           String    @id
+  deputyId     Int       @map("deputy_id")
+  year         Int
+  month        Int
+  expenseType  String    @map("expense_type")
+  supplierName String?   @map("supplier_name")
+  netValue     Decimal   @map("net_value") @db.Decimal(12, 2)
+  documentDate DateTime? @map("document_date")
+  documentUrl  String?   @map("document_url")
+
+  deputy Deputy @relation(fields: [deputyId], references: [id], onDelete: Cascade)
+
+  @@index([deputyId, year, month])
+  @@index([year, month])
+  @@index([expenseType])
+  @@map("expenses")
+}
+
+model Event {
+  id           Int      @id
+  eventDate    DateTime @map("event_date")
+  eventType    String   @map("event_type")
+  description  String?
+  organAcronym String?  @map("organ_acronym")
+
+  attendances EventAttendance[]
+
+  @@index([eventDate])
+  @@map("events")
+}
+
+model EventAttendance {
+  id       String  @id @default(cuid())
+  eventId  Int     @map("event_id")
+  deputyId Int     @map("deputy_id")
+  present  Boolean @default(true)
+
+  event  Event  @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  deputy Deputy @relation(fields: [deputyId], references: [id], onDelete: Cascade)
+
+  @@unique([eventId, deputyId])
+  @@index([deputyId])
+  @@map("event_attendances")
+}
+
+model KeyVote {
+  id               String   @id
+  voteDate         DateTime @map("vote_date")
+  propositionTitle String   @map("proposition_title")
+  summary          String
+  organAcronym     String?  @map("organ_acronym")
+  approved         Boolean?
+  isFeatured       Boolean  @default(false) @map("is_featured")
+
+  deputyVotes DeputyVote[]
+
+  @@index([voteDate])
+  @@index([isFeatured])
+  @@map("key_votes")
+}
+
+model DeputyVote {
+  id               String  @id @default(cuid())
+  keyVoteId        String  @map("key_vote_id")
+  deputyId         Int     @map("deputy_id")
+  voteChoice       String  @map("vote_choice")
+  partyOrientation String? @map("party_orientation")
+
+  keyVote KeyVote @relation(fields: [keyVoteId], references: [id], onDelete: Cascade)
+  deputy  Deputy  @relation(fields: [deputyId], references: [id], onDelete: Cascade)
+
+  @@unique([keyVoteId, deputyId])
+  @@index([deputyId])
+  @@map("deputy_votes")
+}
+
+model SyncLog {
+  id             String    @id @default(cuid())
+  scope          String
+  status         String
+  itemsProcessed Int       @default(0) @map("items_processed")
+  message        String?
+  startedAt      DateTime  @default(now()) @map("started_at")
+  finishedAt     DateTime? @map("finished_at")
+
+  @@index([startedAt])
+  @@map("sync_logs")
+}
+
+// Preparação para o Modelo 3 (avaliação comunitária via Supabase Auth) — inativa no MVP
+model UserRating {
+  id        String   @id @default(cuid())
+  userId    String   @map("user_id") @db.Uuid
+  deputyId  Int      @map("deputy_id")
+  stars     Int
+  comment   String?
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  deputy Deputy @relation(fields: [deputyId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, deputyId])
+  @@index([deputyId])
+  @@map("user_ratings")
+}

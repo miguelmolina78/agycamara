@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+@theme {
+  /* Colors - Cívico Claro (DESIGN.md) */
+  --color-primary: #0f5132;
+  --color-primary-hover: #0b3d25;
+  --color-primary-soft: #e7f3ec;
+  --color-secondary: #1d4e89;
+  --color-secondary-soft: #eaf1fa;
+  --color-accent-star: #d97706;
+  --color-accent-star-empty: #d8d6ce;
+
+  --color-surface: #f8f7f4;
+  --color-surface-card: #ffffff;
+  --color-surface-muted: #f0efea;
+  --color-on-surface: #181a1b;
+  --color-on-surface-muted: #525860;
+  --color-border: #e2e0d8;
+  --color-border-hover: #c8c5ba;
+
+  --color-positive: #15803d;
+  --color-positive-soft: #dcfce7;
+  --color-warning: #b45309;
+  --color-warning-soft: #fef3c7;
+  --color-danger: #b91c1c;
+  --color-danger-soft: #fee2e2;
+
+  /* Typography */
+  --font-display: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
+
+  /* Border Radius */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-surface);
+    color: var(--color-on-surface);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
+
+.metric-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom Range Slider for WeightCustomizer */
+input[type="range"].civic-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--color-surface-muted);
+  outline: none;
+}
+
+input[type="range"].civic-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: var(--color-primary);
+  border: 2px solid var(--color-surface-card);
+  box-shadow: 0 1px 4px rgba(24, 26, 27, 0.25);
+  cursor: pointer;
+}
+
+input[type="range"].civic-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: var(--color-primary);
+  border: 2px solid var(--color-surface-card);
+  box-shadow: 0 1px 4px rgba(24, 26, 27, 0.25);
+  cursor: pointer;
+}
