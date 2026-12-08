@@ -1,3 +1,10 @@
+Projeto feito no Antigrativy com Gemini 4 Neon para fins de estudo e aprendizagem pessoal. 
+
+Utilizando portal de transparência da Câmara dos Deputados como fonte de dados.
+Repositório no Github
+Banco de Dados em Supabase
+Deployment em Vercel.
+
 # AgendaDeputados (`agycamara`)
 
 Dashboard público de transparência parlamentar da **57ª Legislatura da Câmara dos Deputados**, construído com **Next.js 16 (App Router)**, **Tailwind CSS v4** (design system *Cívico Claro*), **Prisma ORM**, **Supabase (PostgreSQL)** e **Vercel Cron**.
